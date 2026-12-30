@@ -3,7 +3,7 @@ package cn.iocoder.yudao.module.infra.controller.admin.file;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.crypto.SecureUtil;
+import cn.hutool.crypto.digest.DigestUtil;
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.http.HttpUtils;
@@ -129,7 +129,7 @@ public class FileController {
 
         // 静态文件缓存：上传文件会生成新的路径（目录或文件名变化），同一 URL 对应固定字节，可安全长缓存。
         // 同时下发 ETag，浏览器/展示端刷新时命中 If-None-Match 直接返回 304，避免重复传输大图。
-        String etag = SecureUtil.md5(content);
+        String etag = DigestUtil.md5Hex(content);
         response.setHeader("ETag", "\"" + etag + "\"");
         response.setHeader("Cache-Control", "public, max-age=2592000"); // 30 天
         response.setDateHeader("Expires", System.currentTimeMillis() + 30L * 24 * 3600 * 1000);
